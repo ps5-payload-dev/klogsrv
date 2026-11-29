@@ -19,6 +19,9 @@ john@localhost:klogsrv$ make -f Makefile.ps5
 ```
 
 ## Usage
+The banner includes the firmware version reported by the kernel, so captured logs
+are self-describing when pasted into bug reports.
+
 To view the output of /dev/klog from your Playstation, connect to klogsrv
 using netcat:
 ```console
