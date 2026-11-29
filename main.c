@@ -33,6 +33,7 @@ along with this program; see the file COPYING. If not, see
 #include <unistd.h>
 
 #ifdef __PROSPERO__
+#include <ps5/kernel.h>
 #include <ps5/klog.h>
 #endif
 
@@ -346,6 +347,13 @@ main(int argc, char* argv[]) {
   puts("| |_|\\_\\ |_|  \\___/   \\__/ | |___/ |_|      \\_/   (_)  \\___| |_| |_|   |");
   puts("|                     |___/                                            |");
   printf("| %-35s Copyright (C) 2025 John Törnblom |\n", VERSION_TAG);
+#ifdef __PROSPERO__
+  {
+    char fw[64];
+    snprintf(fw, sizeof fw, "FW 0x%08x", kernel_get_fw_version());
+    printf("| %-68s |\n", fw);
+  }
+#endif
   puts("'----------------------------------------------------------------------'");
 
   while((pid=find_pid("klogsrv.elf")) > 0) {
