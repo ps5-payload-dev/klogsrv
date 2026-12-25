@@ -18,6 +18,18 @@ john@localhost:klogsrv$ export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
 john@localhost:klogsrv$ make -f Makefile.ps5
 ```
 
+### PS5 firmware 14.42
+
+Firmware 14.42 is supported by the PS5 Payload SDK revision that added the
+`0x14420000` kernel address set. The PS5 workflow builds the normal
+`klogsrv-ps5.elf` payload and a release-labelled copy named
+`klogsrv-ps5-14.42.elf`. Both files are built from the same source and the
+same SDK, so the label identifies the tested release target rather than a
+different klog protocol.
+
+The 14.42 SDK support was added in commit
+[`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0).
+
 ## Usage
 To view the output of /dev/klog from your Playstation, connect to klogsrv
 using netcat:

@@ -36,12 +36,15 @@ jobs:
     - name: Build Payload
       run: |
         make -f Makefile.ps5 clean all
+        cp klogsrv-ps5.elf klogsrv-ps5-14.42.elf
 
     - name: Upload Payload
       uses: actions/upload-artifact@v4
       with:
         name: Payload
-        path: klogsrv-ps5.elf
+        path: |
+          klogsrv-ps5.elf
+          klogsrv-ps5-14.42.elf
         if-no-files-found: error
 
 
@@ -64,4 +67,6 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           prerelease: true
-          files: klogsrv-ps5.elf
+          files: |
+            klogsrv-ps5.elf
+            klogsrv-ps5-14.42.elf
