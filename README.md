@@ -18,6 +18,21 @@ john@localhost:klogsrv$ export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
 john@localhost:klogsrv$ make -f Makefile.ps5
 ```
 
+### PS5 firmware 14.42
+
+The PS5 SDK runtime must support the console firmware even when the klogsrv
+application source is unchanged. The PS5 workflow pins SDK revision
+[`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0),
+which adds 14.42 support. When building locally, use this SDK revision or a
+newer compatible version. Rebuild existing SDK installations before compiling.
+
+The August 2026 v0.9 release predates that SDK update. On a PS5 running 14.42,
+that release exited after launch and TCP port 3232 remained closed. The same
+application source rebuilt with the pinned SDK started successfully and streamed
+kernel logs across three independent connections through Payload Manager 0.6.6.
+A new payload binary is required; changing the application version string alone
+does not update the embedded SDK runtime.
+
 ## Usage
 To view the output of /dev/klog from your Playstation, connect to klogsrv
 using netcat:

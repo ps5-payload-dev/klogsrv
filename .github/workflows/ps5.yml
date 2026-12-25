@@ -20,6 +20,8 @@ jobs:
       uses: actions/checkout@v3
       with:
         repository: ps5-payload-dev/sdk
+        # Include the runtime offsets for firmware 14.42 in release builds.
+        ref: dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
         path: sdk
 
     - name: Setup SDK
